@@ -4,42 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Official StackShot privacy policy covering capture, OCR, on-device QR extraction, translation, clipboard access, and file export.">
-  <meta name="theme-color" content="#090a11">
+  <meta name="theme-color" content="#102238">
   <title>StackShot | Privacy Policy</title>
   <link rel="icon" href="../../assets/stackshot-logo.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script>
-    (function(){
-      var supported=["en","zh-Hans","zh-Hant","es-ES","hi","ar","pt-BR","fr","ru","de","ja","ko","id","it","nl"];
-      function norm(s){
-        var v=(s||"").toLowerCase();
-        if(v.startsWith("zh-hant")||v.startsWith("zh-tw")||v.startsWith("zh-hk")||v.startsWith("zh-mo"))return"zh-Hant";
-        if(v.startsWith("zh"))return"zh-Hans";
-        if(v.startsWith("es"))return"es-ES";if(v.startsWith("hi"))return"hi";
-        if(v.startsWith("ar"))return"ar";if(v.startsWith("pt"))return"pt-BR";
-        if(v.startsWith("fr"))return"fr";if(v.startsWith("ru"))return"ru";
-        if(v.startsWith("de"))return"de";if(v.startsWith("ja"))return"ja";
-        if(v.startsWith("ko"))return"ko";if(v.startsWith("id"))return"id";
-        if(v.startsWith("it"))return"it";if(v.startsWith("nl"))return"nl";
-        return"en";
-      }
-      var p=new URLSearchParams(location.search).get("lang");
-      var lang=supported.includes(p)?p:null;
-      if(!lang){var m=localStorage.getItem("stackshot-site-language");if(supported.includes(m))lang=m;}
-      if(!lang){var ls=navigator.languages||[navigator.language||"en"];for(var i=0;i<ls.length;i++){var n=norm(ls[i]);if(supported.includes(n)){lang=n;break;}}}
-      if(!lang)lang="en";
-      document.documentElement.setAttribute("data-preload-lang",lang);
-      document.addEventListener("DOMContentLoaded",function(){
-        var panels=document.querySelectorAll("[data-lang-panel]");
-        for(var i=0;i<panels.length;i++){
-          var isActive=panels[i].getAttribute("data-lang-panel")===lang;
-          panels[i].classList.toggle("is-active",isActive);
-          panels[i].hidden=!isActive;
-        }
-      },{once:true});
-    })();
-  </script>
-  <script defer src="../../assets/site.js"></script>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="canonical" href="https://yingkong1987.github.io/StackShot/stackshot/privacy/">
+  <script defer src="../site.js"></script>
 </head>
 <body data-page="privacy"
   data-title-zh-Hans="StackShot | 隐私政策"
@@ -58,25 +28,44 @@
   data-title-it="StackShot | Informativa sulla Privacy"
   data-title-nl="StackShot | Privacybeleid">
   <div class="page-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="../../" data-lang-link>
-          <span class="brand-logo"><img src="../../assets/stackshot-logo.png" alt="StackShot logo"></span>
-          <span class="brand-wordmark">StackShot</span>
+    <header class="site-header">
+      <div class="content-width header-inner">
+        <a class="brand" href="../" data-lang-link>
+          <img src="../../assets/stackshot-logo.png" alt="" width="40" height="40">
+          <span>StackShot</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a class="nav-link" href="../../" data-lang-link data-copy-key="home">Home</a>
-          <a class="nav-link" href="./" data-lang-link data-copy-key="privacy" aria-current="page">Privacy</a>
-          <a class="nav-link" href="../support/" data-lang-link data-copy-key="support">Support</a>
+          <a href="../" data-lang-link data-copy-key="home">Home</a>
+          <a href="../support/" data-lang-link data-copy-key="support">Support</a>
+          <a href="../privacy/" data-lang-link data-copy-key="privacy" aria-current="page">Privacy</a>
         </nav>
-        <div data-language-switcher></div>
+        <label class="language-select">
+          <span class="sr-only" data-copy-key="langLabel">Language</span>
+          <select id="site-language">
+            <option value="en" lang="en">English</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+            <option value="es-ES" lang="es-ES">Español</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="pt-BR" lang="pt-BR">Português</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+            <option value="it" lang="it">Italiano</option>
+            <option value="nl" lang="nl">Nederlands</option>
+          </select>
+        </label>
       </div>
     </header>
 
-    <main class="page-inner">
+    <main id="main">
       <section class="lang-panel" data-lang-panel="zh-Hans" hidden>
         <div class="page-heading">
-          <div class="eyebrow">隐私政策 · 更新于 2026-07-17</div>
+          <div class="eyebrow">隐私政策 · 更新于 2026-12-02</div>
           <h1>StackShot 隐私政策</h1>
           <p>StackShot 是一款面向 macOS 的本地优先截图工具。我们尽量只在你主动触发相关功能时访问系统权限，并优先在设备本机处理截图内容。</p>
         </div>
@@ -117,17 +106,20 @@
                 <li>不会出售你的截图、OCR 文本或使用习惯数据。</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>二维码提取</h2><p>二维码检测、解码与裁切都在当前 Mac 上完成。只有当你主动选择复制、保存或打开链接时，结果才会写入剪贴板、磁盘或交给默认浏览器。</p></article>
           </div>
           <article class="page-panel">
             <h2>第三方与外部服务</h2>
             <p>当你使用内置 OCR 翻译时，翻译流程由 Apple 官方 Translation 框架在应用内执行。根据 Apple 的框架说明，Apple 可能处理不包含原文内容的使用与性能指标，例如 App Bundle ID 与源/目标语言。</p>
+            <p>自定义翻译是可选功能。每次你确认翻译请求后，StackShot 通过 HTTPS 只将截图中在本机识别出的文字发送给你配置的翻译服务商。截图图片保留在这台 Mac 上。如果你填写 API 密钥，应用会将它保存在 macOS 钥匙串中，并在请求时发送给你选择的服务商，用于授权。文字的保留期限和删除方式由服务商自己的隐私政策决定。你可以在设置中移除自定义翻译配置，停止后续传输。</p>
             <p>本公开页面托管在 GitHub Pages 上。访问本页面时，GitHub 可能会依据其自身政策处理基础的网页请求日志。</p>
           </article>
           <article class="page-panel">
             <h2>联系我们</h2>
             <p>如果你对本隐私政策有疑问，或需要提交与使用体验相关的问题，请访问支持页或通过 GitHub Issues 联系。</p>
             <div class="quick-links">
-              <div class="link-card"><strong>支持页</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>支持页</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -136,7 +128,7 @@
 
       <section class="lang-panel" data-lang-panel="zh-Hant" hidden>
         <div class="page-heading">
-          <div class="eyebrow">隱私政策 · 更新於 2026-07-17</div>
+          <div class="eyebrow">隱私政策 · 更新於 2026-12-02</div>
           <h1>StackShot 隱私政策</h1>
           <p>StackShot 是一款面向 macOS 的本機優先截圖工具。我們只在你主動使用相關功能時存取系統權限，並優先在裝置本機處理截圖內容。</p>
         </div>
@@ -177,26 +169,29 @@
                 <li>不會出售你的截圖、OCR 文字或使用習慣資料。</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>QR Code 提取</h2><p>QR Code 的偵測、解碼與裁切都在目前這台 Mac 上完成。只有當你主動選擇複製、儲存或開啟連結時，結果才會寫入剪貼簿、磁碟或交給預設瀏覽器。</p></article>
           </div>
           <article class="page-panel">
             <h2>第三方與外部服務</h2>
             <p>當你使用內建 OCR 翻譯時，翻譯流程會由 Apple 官方 Translation 框架在 App 內執行。依 Apple 的框架說明，Apple 可能處理不包含原文內容的使用與效能指標，例如 App Bundle ID 與來源／目標語言。</p>
+            <p>自訂翻譯是選用功能。每次你確認翻譯請求後，StackShot 會透過 HTTPS 僅將在此 Mac 上辨識出的截圖文字傳送至你設定的翻譯服務商。截圖影像保留在此 Mac 上。如果你輸入 API 金鑰，App 會將金鑰儲存在 macOS 鑰匙圈中，並在請求時傳送給你選擇的服務商以進行授權。服務商依其隱私政策決定文字的保留期限與刪除方式。你可以在設定中移除自訂翻譯設定，停止後續傳送。</p>
             <p>本公開頁面託管於 GitHub Pages。造訪本頁面時，GitHub 可能會依其政策處理基礎的網頁請求日誌。</p>
           </article>
           <article class="page-panel">
             <h2>聯絡我們</h2>
             <p>如果你對這份隱私政策有疑問，或需要提交與使用體驗相關的問題，請造訪支援頁，或透過 GitHub Issues 聯絡。</p>
             <div class="quick-links">
-              <div class="link-card"><strong>支援頁</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>支援頁</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
         </section>
       </section>
 
-      <section class="lang-panel" data-lang-panel="en" hidden>
+      <section class="lang-panel" data-lang-panel="en">
         <div class="page-heading">
-          <div class="eyebrow">Privacy policy · Updated 2026-07-17</div>
+          <div class="eyebrow">Privacy policy · Updated 2026-12-02</div>
           <h1>StackShot Privacy Policy</h1>
           <p>StackShot is a local-first screenshot tool for macOS. We access system permissions only when you intentionally use related features, and we process captured content on-device whenever possible.</p>
         </div>
@@ -237,17 +232,20 @@
                 <li>We do not sell your screenshots, OCR text, or usage habits.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>QR code extraction</h2><p>QR detection, decoding, and cropping happen on the current Mac. Results reach the clipboard, disk, or default browser only when you explicitly choose Copy, Save, or Open Link.</p></article>
           </div>
           <article class="page-panel">
             <h2>Third-party and external services</h2>
             <p>When you use built-in OCR translation, the translation flow runs inside StackShot through Apple's public Translation framework. According to Apple's framework documentation, Apple may process limited usage and performance metrics that do not include the original content, such as the app bundle ID and source or target language.</p>
+            <p>Custom translation is optional. Each time you confirm a request, StackShot sends only the text it recognized on your Mac over HTTPS to the translation provider you configured. The screenshot image stays on this Mac. If you enter an API key, StackShot stores it in the macOS Keychain and sends it to your chosen provider to authorize the request. The provider determines how long it keeps the text and how to delete it under its own privacy policy. Remove the custom translation configuration in Settings to stop future transfers.</p>
             <p>This public site is hosted on GitHub Pages. GitHub may process basic web request logs for the page under its own policies.</p>
           </article>
           <article class="page-panel">
             <h2>Contact</h2>
             <p>If you have a question about this policy or want to report a product issue, use the support page or contact the project through GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>Support page</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>Support page</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -256,7 +254,7 @@
 
       <section class="lang-panel" data-lang-panel="ja" hidden>
         <div class="page-heading">
-          <div class="eyebrow">プライバシーポリシー · 更新日 2026-07-17</div>
+          <div class="eyebrow">プライバシーポリシー · 更新日 2026-12-02</div>
           <h1>StackShot プライバシーポリシー</h1>
           <p>StackShot は macOS 向けのローカル優先スクリーンショットツールです。関連機能をあなたが使うときだけシステム権限にアクセスし、可能な限り取得した内容をデバイス上で処理します。</p>
         </div>
@@ -297,17 +295,20 @@
                 <li>スクリーンショット、OCR テキスト、利用傾向を販売しません。</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>QR コード抽出</h2><p>QR コードの検出、デコード、切り出しは現在の Mac 上で完結します。コピー、保存、リンクを開く操作を明示的に選んだ場合にのみ、結果がクリップボード、ディスク、または既定のブラウザへ渡されます。</p></article>
           </div>
           <article class="page-panel">
             <h2>外部サービスについて</h2>
             <p>内蔵 OCR 翻訳を使う場合、翻訳処理は Apple の公開 Translation フレームワークを通じてアプリ内で行われます。Apple の説明によると、Apple は元の内容を含まない利用状況や性能指標（アプリの Bundle ID、元言語／対象言語など）を処理する場合があります。</p>
+            <p>カスタム翻訳は任意の機能です。翻訳リクエストを確認するたびに、StackShot はこの Mac で認識したテキストだけを、設定した翻訳サービスに HTTPS で送信します。スクリーンショット画像はこの Mac に残ります。API キーを入力した場合は macOS のキーチェーンに保存し、リクエストの認証に使用するため、選択したサービスに送信します。テキストの保存期間と削除方法は、サービス提供元のプライバシーポリシーに従います。今後の送信を停止するには、設定からカスタム翻訳の構成を削除してください。</p>
             <p>この公開サイトは GitHub Pages でホストされています。ページ閲覧時には、GitHub が自社ポリシーに従って基本的な Web リクエストログを処理する場合があります。</p>
           </article>
           <article class="page-panel">
             <h2>お問い合わせ</h2>
             <p>このポリシーについて質問がある場合や、製品上の問題を報告したい場合は、サポートページまたは GitHub Issues を利用してください。</p>
             <div class="quick-links">
-              <div class="link-card"><strong>サポートページ</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>サポートページ</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -316,7 +317,7 @@
 
       <section class="lang-panel" data-lang-panel="es-ES" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Política de privacidad · Actualizada 2026-07-17</div>
+          <div class="eyebrow">Política de privacidad · Actualizada 2026-12-02</div>
           <h1>Política de privacidad de StackShot</h1>
           <p>StackShot es una herramienta de capturas local-first para macOS. Accedemos a permisos del sistema solo cuando usas funciones relacionadas de forma intencionada y procesamos el contenido capturado en el dispositivo siempre que es posible.</p>
         </div>
@@ -357,17 +358,20 @@
                 <li>No vendemos tus capturas, el texto OCR ni tus hábitos de uso.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>Extracción de códigos QR</h2><p>La detección, decodificación y el recorte se realizan en el Mac actual. El resultado solo pasa al portapapeles, disco o navegador cuando eliges Copiar, Guardar o Abrir enlace.</p></article>
           </div>
           <article class="page-panel">
             <h2>Servicios externos y de terceros</h2>
             <p>Cuando usas la traducción OCR integrada, el flujo se ejecuta dentro de StackShot mediante el framework público Translation de Apple. Según la documentación de Apple, Apple puede procesar métricas limitadas de uso y rendimiento que no incluyen el contenido original, como el identificador del bundle y el idioma de origen o destino.</p>
+            <p>La traducción con un servicio que configuras es opcional. En cada solicitud, y solo después de que la confirmes, StackShot envía por HTTPS al proveedor que hayas configurado únicamente el texto reconocido en este Mac. La imagen de la captura permanece en este Mac. Si proporcionas una clave API, se guarda en el Llavero de macOS y se envía al proveedor elegido para autorizar la solicitud. El proveedor aplica su propia política de conservación y eliminación de datos. Si eliminas la configuración en Ajustes, StackShot dejará de enviar nuevas solicitudes.</p>
             <p>Este sitio público está alojado en GitHub Pages. GitHub puede procesar registros básicos de solicitudes web bajo sus propias políticas.</p>
           </article>
           <article class="page-panel">
             <h2>Contacto</h2>
             <p>Si tienes una pregunta sobre esta política o quieres informar de un problema del producto, usa la página de soporte o contacta con el proyecto a través de GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>Página de soporte</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>Página de soporte</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -377,7 +381,7 @@
 
       <section class="lang-panel" data-lang-panel="de" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Datenschutzrichtlinie · Aktualisiert am 2026-07-17</div>
+          <div class="eyebrow">Datenschutzrichtlinie · Aktualisiert am 2026-12-02</div>
           <h1>StackShot Datenschutzrichtlinie</h1>
           <p>StackShot ist ein lokal orientiertes Screenshot-Tool für macOS. Wir greifen nur dann auf Systemberechtigungen zu, wenn du die entsprechenden Funktionen bewusst nutzt, und verarbeiten erfasste Inhalte nach Möglichkeit auf dem Gerät.</p>
         </div>
@@ -418,17 +422,20 @@
                 <li>Wir verkaufen weder deine Screenshots noch OCR-Text oder Nutzungsgewohnheiten.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>QR-Code-Extraktion</h2><p>Erkennung, Decodierung und Zuschnitt erfolgen auf dem aktuellen Mac. Nur bei einer ausdrücklichen Aktion werden Ergebnisse in Zwischenablage, Datei oder Standardbrowser übergeben.</p></article>
           </div>
           <article class="page-panel">
             <h2>Drittanbieter und externe Dienste</h2>
             <p>Wenn du die integrierte OCR-Übersetzung nutzt, läuft der Übersetzungsvorgang innerhalb von StackShot über Apples öffentliches Translation-Framework. Laut Apples Dokumentation kann Apple begrenzte Nutzungs- und Leistungsmetriken verarbeiten, die den ursprünglichen Inhalt nicht enthalten, etwa die Bundle-ID der App sowie Quell- oder Zielsprache.</p>
+            <p>Die Übersetzung mit einem von dir eingerichteten Dienst ist optional. Erst nachdem du eine Anfrage bestätigt hast, sendet StackShot ausschließlich den auf deinem Mac erkannten Text per HTTPS an den von dir eingerichteten Übersetzungsdienst. Das Bild des Screenshots bleibt auf diesem Mac. Falls du einen API-Schlüssel angibst, speichert StackShot ihn im macOS-Schlüsselbund und sendet ihn zur Autorisierung der Anfrage an den ausgewählten Anbieter. Der Anbieter legt nach seiner eigenen Richtlinie fest, wie er Daten speichert und löscht. Wenn du die Konfiguration in den Einstellungen entfernst, sendet StackShot keine weiteren Anfragen.</p>
             <p>Diese öffentliche Website wird auf GitHub Pages gehostet. GitHub kann unter seinen eigenen Richtlinien grundlegende Web-Anfrageprotokolle verarbeiten.</p>
           </article>
           <article class="page-panel">
             <h2>Kontakt</h2>
             <p>Wenn du eine Frage zu dieser Richtlinie hast oder ein Produktproblem melden möchtest, nutze die Support-Seite oder kontaktiere das Projekt über GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>Support-Seite</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>Support-Seite</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -438,7 +445,7 @@
 
       <section class="lang-panel" data-lang-panel="fr" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Politique de confidentialité · Mise à jour le 2026-07-17</div>
+          <div class="eyebrow">Politique de confidentialité · Mise à jour le 2026-12-02</div>
           <h1>Politique de confidentialité StackShot</h1>
           <p>StackShot est un outil de capture local-first pour macOS. Nous accédons aux autorisations système uniquement lorsque vous utilisez volontairement les fonctions concernées et nous traitons le contenu capturé sur l’appareil dès que possible.</p>
         </div>
@@ -479,17 +486,20 @@
                 <li>Nous ne vendons ni vos captures, ni le texte OCR, ni vos habitudes d’utilisation.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>Extraction de QR code</h2><p>La détection, le décodage et le recadrage ont lieu sur le Mac actuel. Le résultat n’est transmis au presse-papiers, au disque ou au navigateur qu’après une action explicite.</p></article>
           </div>
           <article class="page-panel">
             <h2>Services tiers et externes</h2>
             <p>Lorsque vous utilisez la traduction OCR intégrée, le flux s’exécute dans StackShot via le framework public Translation d’Apple. Selon la documentation d’Apple, Apple peut traiter des métriques limitées d’usage et de performance qui n’incluent pas le contenu d’origine, comme l’identifiant du bundle de l’app et la langue source ou cible.</p>
+            <p>La traduction avec un service que vous configurez est facultative. Après votre confirmation de chaque demande, StackShot transmet uniquement le texte reconnu sur ce Mac, par HTTPS, au fournisseur de traduction que vous avez configuré. L’image de la capture d’écran reste sur ce Mac. Si vous fournissez une clé d’API, elle est stockée dans le trousseau macOS et envoyée au fournisseur choisi pour autoriser la demande. Le fournisseur applique sa propre politique de conservation et de suppression des données. Si vous supprimez la configuration dans Réglages, StackShot n’enverra plus de nouvelles demandes.</p>
             <p>Ce site public est hébergé sur GitHub Pages. GitHub peut traiter des journaux web de base selon ses propres politiques.</p>
           </article>
           <article class="page-panel">
             <h2>Contact</h2>
             <p>Si vous avez une question sur cette politique ou souhaitez signaler un problème produit, utilisez la page d’assistance ou contactez le projet via GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>Page d’assistance</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>Page d’assistance</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -499,7 +509,7 @@
 
       <section class="lang-panel" data-lang-panel="ko" hidden>
         <div class="page-heading">
-          <div class="eyebrow">개인정보 처리방침 · 2026-07-17 업데이트</div>
+          <div class="eyebrow">개인정보 처리방침 · 2026-12-02 업데이트</div>
           <h1>StackShot 개인정보 처리방침</h1>
           <p>StackShot은 macOS용 로컬 우선 스크린샷 도구입니다. 관련 기능을 사용자가 직접 사용할 때만 시스템 권한에 접근하며, 가능하면 캡처한 내용을 기기에서 처리합니다.</p>
         </div>
@@ -540,17 +550,20 @@
                 <li>스크린샷, OCR 텍스트, 사용 습관 데이터를 판매하지 않습니다.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>QR 코드 추출</h2><p>QR 감지, 디코딩, 자르기는 현재 Mac에서 처리됩니다. 사용자가 복사, 저장 또는 링크 열기를 직접 선택한 경우에만 결과가 클립보드, 디스크 또는 기본 브라우저로 전달됩니다.</p></article>
           </div>
           <article class="page-panel">
             <h2>외부 서비스 및 제3자</h2>
             <p>내장 OCR 번역을 사용할 때 번역 흐름은 Apple의 공개 Translation 프레임워크를 통해 StackShot 내부에서 실행됩니다. Apple 문서에 따르면 Apple은 원본 내용을 포함하지 않는 제한된 사용 및 성능 지표를 처리할 수 있습니다.</p>
+            <p>사용자 지정 번역은 선택 기능입니다. 번역 요청을 확인할 때마다 StackShot은 이 Mac에서 인식한 텍스트만 HTTPS를 통해 설정한 번역 서비스 제공업체에 전송합니다. 스크린샷 이미지는 이 Mac에 남습니다. API 키를 입력하면 StackShot은 키를 macOS 키체인에 저장하고 요청을 인증하기 위해 선택한 제공업체에 전송합니다. 텍스트 보관 기간과 삭제 방법은 제공업체의 개인정보 처리방침에 따릅니다. 이후 전송을 중단하려면 설정에서 사용자 지정 번역 구성을 삭제하세요.</p>
             <p>이 공개 사이트는 GitHub Pages에 호스팅됩니다. GitHub는 자체 정책에 따라 기본 웹 요청 로그를 처리할 수 있습니다.</p>
           </article>
           <article class="page-panel">
             <h2>문의</h2>
             <p>이 정책에 관한 질문이 있거나 제품 문제를 제보하려면 지원 페이지를 사용하거나 GitHub Issues를 통해 프로젝트에 연락해 주세요.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>지원 페이지</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>지원 페이지</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -560,7 +573,7 @@
 
       <section class="lang-panel" data-lang-panel="pt-BR" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Política de privacidade · Atualizada em 2026-07-17</div>
+          <div class="eyebrow">Política de privacidade · Atualizada em 2026-12-02</div>
           <h1>Política de privacidade do StackShot</h1>
           <p>O StackShot é uma ferramenta de captura local-first para macOS. Acessamos permissões do sistema apenas quando você usa intencionalmente os recursos relacionados e processamos o conteúdo capturado no dispositivo sempre que possível.</p>
         </div>
@@ -601,17 +614,20 @@
                 <li>Não vendemos suas capturas, texto OCR nem hábitos de uso.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>Extração de QR Code</h2><p>Detecção, decodificação e recorte acontecem no Mac atual. O resultado só vai para a área de transferência, disco ou navegador quando você escolhe uma ação.</p></article>
           </div>
           <article class="page-panel">
             <h2>Serviços externos e de terceiros</h2>
             <p>Quando você usa a tradução OCR integrada, o fluxo roda dentro do StackShot por meio do framework público Translation da Apple. Segundo a documentação da Apple, a Apple pode processar métricas limitadas de uso e desempenho que não incluem o conteúdo original, como o identificador do app e o idioma de origem ou destino.</p>
+            <p>A tradução com um serviço configurado por você é opcional. A cada solicitação, somente após sua confirmação, o StackShot envia por HTTPS ao provedor que você configurou apenas o texto reconhecido neste Mac. A imagem da captura de tela permanece neste Mac. Se você fornecer uma chave de API, ela será armazenada nas Chaves do macOS e enviada ao provedor escolhido para autorizar a solicitação. O provedor aplica a própria política de retenção e exclusão de dados. Ao remover a configuração nos Ajustes, o StackShot deixa de enviar novas solicitações.</p>
             <p>Este site público é hospedado no GitHub Pages. O GitHub pode processar registros básicos de solicitações web sob suas próprias políticas.</p>
           </article>
           <article class="page-panel">
             <h2>Contato</h2>
             <p>Se você tiver dúvidas sobre esta política ou quiser relatar um problema do produto, use a página de suporte ou entre em contato com o projeto pelo GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>Página de suporte</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>Página de suporte</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -621,7 +637,7 @@
 
       <section class="lang-panel" data-lang-panel="ru" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Политика конфиденциальности · Обновлено 2026-07-17</div>
+          <div class="eyebrow">Политика конфиденциальности · Обновлено 2026-12-02</div>
           <h1>Политика конфиденциальности StackShot</h1>
           <p>StackShot — это локальный инструмент для скриншотов на macOS. Мы обращаемся к системным разрешениям только тогда, когда вы сами используете соответствующие функции, и по возможности обрабатываем захваченный контент прямо на устройстве.</p>
         </div>
@@ -662,17 +678,20 @@
                 <li>Мы не продаём ваши снимки, OCR-текст или данные о привычках использования.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>Извлечение QR-кодов</h2><p>Распознавание, декодирование и обрезка выполняются на текущем Mac. Результат передаётся в буфер, файл или браузер только по вашему явному действию.</p></article>
           </div>
           <article class="page-panel">
             <h2>Сторонние и внешние сервисы</h2>
             <p>Когда вы используете встроенный OCR-перевод, процесс выполняется внутри StackShot через публичный фреймворк Translation от Apple. Согласно документации Apple, компания может обрабатывать ограниченные метрики использования и производительности, не содержащие исходный контент, например идентификатор пакета приложения и исходный или целевой язык.</p>
+            <p>Перевод через настроенный вами сервис необязателен. StackShot отправляет запрос на перевод только после вашего подтверждения. По HTTPS выбранному вами поставщику передаётся только текст, распознанный на этом Mac. Изображение снимка экрана остаётся на этом Mac. Если вы указали ключ API, он хранится в Связке ключей macOS и передаётся выбранному поставщику для авторизации запроса. Поставщик хранит и удаляет данные в соответствии со своей политикой. Если удалить конфигурацию в настройках, StackShot перестанет отправлять новые запросы.</p>
             <p>Этот публичный сайт размещён на GitHub Pages. GitHub может обрабатывать базовые журналы веб-запросов в соответствии со своими правилами.</p>
           </article>
           <article class="page-panel">
             <h2>Контакты</h2>
             <p>Если у вас есть вопрос по этой политике или вы хотите сообщить о проблеме продукта, воспользуйтесь страницей поддержки или обратитесь к проекту через GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>Страница поддержки</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>Страница поддержки</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -680,7 +699,7 @@
       </section>
       <section class="lang-panel" data-lang-panel="ar" hidden>
         <div class="page-heading">
-          <div class="eyebrow">سياسة الخصوصية · آخر تحديث 2026-07-17</div>
+          <div class="eyebrow">سياسة الخصوصية · آخر تحديث 2026-12-02</div>
           <h1>سياسة خصوصية StackShot</h1>
           <p>StackShot أداة لالتقاط الشاشة على macOS تضع المعالجة المحلية أولًا. لا نطلب أذونات النظام إلا عند استخدامك للميزات ذات الصلة، ونفضّل معالجة المحتوى الملتقط على جهازك قدر الإمكان.</p>
         </div>
@@ -721,17 +740,20 @@
                 <li>لا نبيع لقطاتك أو نص OCR أو بيانات عادات الاستخدام.</li>
               </ul>
             </article>
+
+            <article class="policy-block"><h2>استخراج رمز QR</h2><p>يتم الاكتشاف وفك الترميز والقص على جهاز Mac الحالي. لا تنتقل النتيجة إلى الحافظة أو القرص أو المتصفح إلا عند اختيارك إجراءً صريحًا.</p></article>
           </div>
           <article class="page-panel">
             <h2>الأطراف الثالثة والخدمات الخارجية</h2>
             <p>عند استخدام ترجمة OCR المدمجة، تتم عملية الترجمة داخل StackShot عبر إطار Translation الرسمي من Apple. ووفقًا لوثائق Apple، قد تُعالج بعض مقاييس الاستخدام والأداء المحدودة التي لا تحتوي على النص الأصلي، مثل معرّف حزمة التطبيق ولغة المصدر أو الهدف.</p>
+            <p>الترجمة المخصّصة ميزة اختيارية. عند تأكيد كل طلب ترجمة، يرسل StackShot عبر HTTPS إلى مزوّد الترجمة الذي أعددته النصّ الذي تعرّف عليه على هذا الـ Mac فقط. وتبقى صورة لقطة الشاشة على الجهاز. إذا أدخلت مفتاح API، يحفظه StackShot في سلسلة مفاتيح macOS ويرسله إلى المزوّد الذي اخترته لتفويض الطلب. يحدّد المزوّد مدّة الاحتفاظ بالنص وطريقة حذفه وفقًا لسياسة الخصوصية الخاصة به. يمكنك إزالة إعداد الترجمة المخصّصة من الإعدادات لإيقاف أي إرسال في المستقبل.</p>
             <p>هذا الموقع العام مستضاف على GitHub Pages. وقد يعالج GitHub سجلات طلبات الويب الأساسية وفقًا لسياساته الخاصة.</p>
           </article>
           <article class="page-panel">
             <h2>التواصل معنا</h2>
             <p>إذا كان لديك سؤال حول هذه السياسة أو كنت تريد الإبلاغ عن مشكلة في المنتج، فانتقل إلى صفحة الدعم أو تواصل مع المشروع عبر GitHub Issues.</p>
             <div class="quick-links">
-              <div class="link-card"><strong>صفحة الدعم</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div>
+              <div class="link-card"><strong>صفحة الدعم</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div>
               <div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div>
             </div>
           </article>
@@ -742,7 +764,7 @@
       <!-- Hindi -->
       <section class="lang-panel" data-lang-panel="hi" hidden>
         <div class="page-heading">
-          <div class="eyebrow">गोपनीयता नीति · 2026-07-17 को अपडेट किया गया</div>
+          <div class="eyebrow">गोपनीयता नीति · 2026-12-02 को अपडेट किया गया</div>
           <h1>StackShot गोपनीयता नीति</h1>
           <p>StackShot macOS के लिए एक लोकल-फर्स्ट स्क्रीनशॉट टूल है। हम केवल तब सिस्टम अनुमतियों का उपयोग करते हैं जब आप संबंधित सुविधाओं का उपयोग करते हैं।</p>
         </div>
@@ -756,15 +778,21 @@
             <article class="policy-block"><h2>कैप्चर की गई सामग्री कैसे संभाली जाती है</h2><ul class="policy-list"><li>संपादन, विंडो पहचान, OCR और छवि प्रसंस्करण स्थानीय रूप से।</li><li>छवियां या टेक्स्ट केवल तब क्लिपबोर्ड पर लिखे जाते हैं जब आप कॉपी, शेयर या सहेजें चुनते हैं।</li></ul></article>
             <article class="policy-block"><h2>पहचानें और अनुवाद करें कैसे काम करता है</h2><ul class="policy-list"><li>StackShot डिवाइस पर टेक्स्ट पहचानता है।</li><li>समर्थित macOS संस्करणों पर Apple के Translation फ्रेमवर्क के माध्यम से।</li></ul></article>
             <article class="policy-block"><h2>हम क्या नहीं करते</h2><ul class="policy-list"><li>मुख्य सुविधाओं के लिए खाते की आवश्यकता नहीं।</li><li>पृष्ठभूमि में स्वचालित रिकॉर्डिंग नहीं।</li><li>डेवलपर सर्वर पर स्वचालित अपलोड नहीं।</li><li>आपका डेटा नहीं बेचते।</li></ul></article>
+
+            <article class="policy-block"><h2>QR कोड निकालना</h2><p>QR पहचान, डिकोड और क्रॉप मौजूदा Mac पर होते हैं। परिणाम केवल आपके Copy, Save या Open Link चुनने पर क्लिपबोर्ड, डिस्क या ब्राउज़र तक जाता है।</p></article>
           </div>
-          <article class="page-panel"><h2>संपर्क</h2><p>यदि इस नीति के बारे में कोई प्रश्न है तो सहायता पृष्ठ या GitHub Issues पर संपर्क करें।</p><div class="quick-links"><div class="link-card"><strong>सहायता</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
+          <article class="page-panel">
+            <h2>कस्टम अनुवाद</h2>
+            <p>कस्टम अनुवाद एक वैकल्पिक सुविधा है। हर अनुवाद अनुरोध की पुष्टि करने पर StackShot इस Mac पर पहचाना गया टेक्स्ट ही HTTPS के ज़रिए आपके चुने हुए अनुवाद सेवा प्रदाता को भेजता है। स्क्रीनशॉट की छवि इसी Mac पर रहती है। अगर आप API कुंजी देते हैं, तो StackShot उसे macOS के Keychain में रखता है और अनुरोध को अधिकृत करने के लिए आपके चुने हुए प्रदाता को भेजता है। टेक्स्ट को कितने समय तक रखा जाता है और उसे कैसे हटाया जाता है, यह प्रदाता की अपनी गोपनीयता नीति तय करती है। आगे टेक्स्ट भेजना बंद करने के लिए सेटिंग्स में कस्टम अनुवाद का कॉन्फ़िगरेशन हटा दें।</p>
+          </article>
+          <article class="page-panel"><h2>संपर्क</h2><p>यदि इस नीति के बारे में कोई प्रश्न है तो सहायता पृष्ठ या GitHub Issues पर संपर्क करें।</p><div class="quick-links"><div class="link-card"><strong>सहायता</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
         </section>
       </section>
 
       <!-- Indonesian -->
       <section class="lang-panel" data-lang-panel="id" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Kebijakan privasi · Diperbarui 2026-07-17</div>
+          <div class="eyebrow">Kebijakan privasi · Diperbarui 2026-12-02</div>
           <h1>Kebijakan Privasi StackShot</h1>
           <p>StackShot adalah alat tangkapan layar lokal-pertama untuk macOS. Kami mengakses izin sistem hanya ketika Anda menggunakan fitur terkait.</p>
         </div>
@@ -778,15 +806,21 @@
             <article class="policy-block"><h2>Cara konten yang diambil ditangani</h2><ul class="policy-list"><li>Pengeditan, deteksi jendela, OCR, dan pemrosesan gambar dilakukan secara lokal.</li><li>Gambar atau teks ditulis ke clipboard hanya saat Anda memilih Salin, Bagikan, atau Simpan.</li></ul></article>
             <article class="policy-block"><h2>Cara Kenali &amp; Terjemahkan bekerja</h2><ul class="policy-list"><li>StackShot mengenali teks dari konten yang diambil di perangkat.</li><li>Pada versi macOS yang didukung, menggunakan framework Translation Apple.</li></ul></article>
             <article class="policy-block"><h2>Yang tidak kami lakukan</h2><ul class="policy-list"><li>Tidak memerlukan akun untuk fitur utama.</li><li>Tidak merekam otomatis di latar belakang.</li><li>Tidak menyinkronkan ke server pengembang secara otomatis.</li><li>Tidak menjual data Anda.</li></ul></article>
+
+            <article class="policy-block"><h2>Ekstraksi kode QR</h2><p>Deteksi, penguraian, dan pemotongan terjadi di Mac saat ini. Hasil hanya menuju clipboard, disk, atau browser setelah Anda memilih tindakan.</p></article>
           </div>
-          <article class="page-panel"><h2>Kontak</h2><p>Jika ada pertanyaan tentang kebijakan ini, gunakan halaman dukungan atau GitHub Issues.</p><div class="quick-links"><div class="link-card"><strong>Halaman Dukungan</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
+          <article class="page-panel">
+            <h2>Terjemahan khusus</h2>
+            <p>Terjemahan khusus bersifat opsional. Setiap kali Anda mengonfirmasi permintaan terjemahan, StackShot hanya mengirim teks yang dikenali di Mac ini melalui HTTPS ke penyedia layanan terjemahan yang Anda atur. Gambar tangkapan layar tetap berada di Mac ini. Jika Anda memasukkan kunci API, StackShot menyimpannya di Keychain macOS dan mengirimkannya ke penyedia yang Anda pilih untuk mengotorisasi permintaan. Jangka waktu penyimpanan dan cara penghapusan teks mengikuti kebijakan privasi penyedia. Hapus konfigurasi terjemahan khusus di Pengaturan untuk menghentikan pengiriman berikutnya.</p>
+          </article>
+          <article class="page-panel"><h2>Kontak</h2><p>Jika ada pertanyaan tentang kebijakan ini, gunakan halaman dukungan atau GitHub Issues.</p><div class="quick-links"><div class="link-card"><strong>Halaman Dukungan</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
         </section>
       </section>
 
       <!-- Italian -->
       <section class="lang-panel" data-lang-panel="it" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Informativa sulla privacy · Aggiornata il 2026-07-17</div>
+          <div class="eyebrow">Informativa sulla privacy · Aggiornata il 2026-12-02</div>
           <h1>Informativa sulla Privacy di StackShot</h1>
           <p>StackShot è uno strumento di screenshot locale-first per macOS. Accediamo alle autorizzazioni di sistema solo quando utilizzi le funzionalità correlate.</p>
         </div>
@@ -800,15 +834,21 @@
             <article class="policy-block"><h2>Come viene gestito il contenuto catturato</h2><ul class="policy-list"><li>Modifica, rilevamento finestre, OCR ed elaborazione immagini avvengono localmente.</li><li>Immagini o testo vengono scritti negli appunti solo quando scegli Copia, Condividi o Salva.</li></ul></article>
             <article class="policy-block"><h2>Come funziona Riconosci e Traduci</h2><ul class="policy-list"><li>StackShot riconosce il testo sul dispositivo.</li><li>Nelle versioni macOS supportate, la traduzione avviene tramite il framework Translation di Apple.</li></ul></article>
             <article class="policy-block"><h2>Cosa non facciamo</h2><ul class="policy-list"><li>Non richiediamo un account per le funzionalità principali.</li><li>Non registriamo automaticamente in background.</li><li>Non sincronizziamo con server del developer.</li><li>Non vendiamo i tuoi dati.</li></ul></article>
+
+            <article class="policy-block"><h2>Estrazione QR Code</h2><p>Rilevamento, decodifica e ritaglio avvengono sul Mac corrente. Il risultato passa ad appunti, disco o browser solo dopo una scelta esplicita.</p></article>
           </div>
-          <article class="page-panel"><h2>Contatto</h2><p>Se hai domande su questa informativa, usa la pagina di supporto o GitHub Issues.</p><div class="quick-links"><div class="link-card"><strong>Pagina di Supporto</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
+          <article class="page-panel">
+            <h2>Traduzione personalizzata</h2>
+            <p>La traduzione con un servizio configurato da te è facoltativa. Per ogni richiesta, solo dopo la tua conferma, StackShot invia tramite HTTPS al fornitore che hai configurato esclusivamente il testo riconosciuto sul Mac. L’immagine della schermata rimane su questo Mac. Se fornisci una chiave API, viene salvata nel Portachiavi di macOS e inviata al fornitore scelto per autorizzare la richiesta. Il fornitore gestisce la conservazione e la cancellazione dei dati secondo la propria informativa. Se rimuovi la configurazione nelle impostazioni, StackShot non invierà altre richieste.</p>
+          </article>
+          <article class="page-panel"><h2>Contatto</h2><p>Se hai domande su questa informativa, usa la pagina di supporto o GitHub Issues.</p><div class="quick-links"><div class="link-card"><strong>Pagina di Supporto</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
         </section>
       </section>
 
       <!-- Dutch -->
       <section class="lang-panel" data-lang-panel="nl" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Privacybeleid · Bijgewerkt op 2026-07-17</div>
+          <div class="eyebrow">Privacybeleid · Bijgewerkt op 2026-12-02</div>
           <h1>Privacybeleid van StackShot</h1>
           <p>StackShot is een lokaal-first screenshot-tool voor macOS. We hebben alleen toegang tot systeemmachtigingen wanneer u de betreffende functies gebruikt.</p>
         </div>
@@ -822,21 +862,33 @@
             <article class="policy-block"><h2>Hoe vastgelegde inhoud wordt verwerkt</h2><ul class="policy-list"><li>Bewerking, vensterdetectie, OCR en beeldverwerking lokaal op uw Mac.</li><li>Afbeeldingen of tekst worden naar het klembord geschreven alleen wanneer u Kopiëren, Delen of Opslaan kiest.</li></ul></article>
             <article class="policy-block"><h2>Hoe Herkennen en Vertalen werkt</h2><ul class="policy-list"><li>StackShot herkent tekst op het apparaat.</li><li>Op ondersteunde macOS-versies via Apple's Translation-framework.</li></ul></article>
             <article class="policy-block"><h2>Wat we niet doen</h2><ul class="policy-list"><li>We vereisen geen account voor kernfuncties.</li><li>We starten niet automatisch op de achtergrond op.</li><li>We synchroniseren niet met servers van de ontwikkelaar.</li><li>We verkopen uw gegevens niet.</li></ul></article>
+
+            <article class="policy-block"><h2>QR-code-extractie</h2><p>Detectie, decodering en uitsnijden gebeuren op de huidige Mac. Alleen na een expliciete keuze gaat het resultaat naar klembord, schijf of browser.</p></article>
           </div>
-          <article class="page-panel"><h2>Contact</h2><p>Als u vragen heeft over dit beleid, gebruik dan de ondersteuningspagina of GitHub Issues.</p><div class="quick-links"><div class="link-card"><strong>Ondersteuningspagina</strong><a href="https://yingkong1987.github.io/StackShot/support/">https://yingkong1987.github.io/StackShot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
+          <article class="page-panel">
+            <h2>Aangepaste vertaling</h2>
+            <p>Vertalen met een dienst die u zelf hebt ingesteld, is optioneel. Pas nadat u een aanvraag hebt bevestigd, verstuurt StackShot via HTTPS alleen de tekst die op deze Mac is herkend naar de door u ingestelde vertaaldienst. De schermafbeelding blijft op deze Mac. Als u een API-sleutel opgeeft, bewaart StackShot die in de macOS-sleutelhanger en stuurt de sleutel naar de gekozen aanbieder om de aanvraag te autoriseren. De aanbieder bepaalt volgens zijn eigen privacybeleid hoelang de tekst wordt bewaard en hoe die kan worden verwijderd. Als u de configuratie in Instellingen verwijdert, verstuurt StackShot geen nieuwe aanvragen.</p>
+          </article>
+          <article class="page-panel"><h2>Contact</h2><p>Als u vragen heeft over dit beleid, gebruik dan de ondersteuningspagina of GitHub Issues.</p><div class="quick-links"><div class="link-card"><strong>Ondersteuningspagina</strong><a href="../support/" data-lang-link>https://yingkong1987.github.io/StackShot/stackshot/support/</a></div><div class="link-card"><strong>GitHub Issues</strong><a href="https://github.com/yingkong1987/StackShot/issues">https://github.com/yingkong1987/StackShot/issues</a></div></div></article>
         </section>
       </section>
 
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <p class="footer-note" data-copy-key="footer">StackShot is a local-first macOS screenshot tool. This site is hosted on GitHub Pages.</p>
+    <footer class="site-footer">
+      <div class="content-width footer-inner">
+        <div class="footer-intro">
+          <a class="brand" href="../" data-lang-link>
+            <img src="../../assets/stackshot-logo.png" alt="" width="32" height="32">
+            <span>StackShot</span>
+          </a>
+          <p data-copy-key="footer">StackShot is a local-first macOS screenshot tool for capture, annotation, and OCR workflows.</p>
+        </div>
         <nav class="footer-links" aria-label="Footer">
-          <a href="../../" data-lang-link data-copy-key="home">Home</a>
+          <a href="../" data-lang-link data-copy-key="home">Home</a>
           <a href="../support/" data-lang-link data-copy-key="support">Support</a>
-          <a href="mailto:support@stackpaste.cn?subject=StackShot%20Privacy">support@stackpaste.cn</a>
           <a href="https://apps.apple.com/cn/app/id6762500028?mt=12" rel="noopener">Mac App Store</a>
+          <a href="mailto:support@stackpaste.cn?subject=StackShot%20Privacy">support@stackpaste.cn</a>
         </nav>
       </div>
     </footer>

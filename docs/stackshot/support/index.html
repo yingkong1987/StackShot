@@ -4,42 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="StackShot support for capture, scrolling screenshots, annotation, OCR, QR extraction, pinning, permissions, and export.">
-  <meta name="theme-color" content="#090a11">
+  <meta name="theme-color" content="#102238">
   <title>StackShot | Support</title>
   <link rel="icon" href="../../assets/stackshot-logo.png">
-  <link rel="stylesheet" href="../../assets/site.css">
-  <script>
-    (function(){
-      var supported=["en","zh-Hans","zh-Hant","es-ES","hi","ar","pt-BR","fr","ru","de","ja","ko","id","it","nl"];
-      function norm(s){
-        var v=(s||"").toLowerCase();
-        if(v.startsWith("zh-hant")||v.startsWith("zh-tw")||v.startsWith("zh-hk")||v.startsWith("zh-mo"))return"zh-Hant";
-        if(v.startsWith("zh"))return"zh-Hans";
-        if(v.startsWith("es"))return"es-ES";if(v.startsWith("hi"))return"hi";
-        if(v.startsWith("ar"))return"ar";if(v.startsWith("pt"))return"pt-BR";
-        if(v.startsWith("fr"))return"fr";if(v.startsWith("ru"))return"ru";
-        if(v.startsWith("de"))return"de";if(v.startsWith("ja"))return"ja";
-        if(v.startsWith("ko"))return"ko";if(v.startsWith("id"))return"id";
-        if(v.startsWith("it"))return"it";if(v.startsWith("nl"))return"nl";
-        return"en";
-      }
-      var p=new URLSearchParams(location.search).get("lang");
-      var lang=supported.includes(p)?p:null;
-      if(!lang){var m=localStorage.getItem("stackshot-site-language");if(supported.includes(m))lang=m;}
-      if(!lang){var ls=navigator.languages||[navigator.language||"en"];for(var i=0;i<ls.length;i++){var n=norm(ls[i]);if(supported.includes(n)){lang=n;break;}}}
-      if(!lang)lang="en";
-      document.documentElement.setAttribute("data-preload-lang",lang);
-      document.addEventListener("DOMContentLoaded",function(){
-        var panels=document.querySelectorAll("[data-lang-panel]");
-        for(var i=0;i<panels.length;i++){
-          var isActive=panels[i].getAttribute("data-lang-panel")===lang;
-          panels[i].classList.toggle("is-active",isActive);
-          panels[i].hidden=!isActive;
-        }
-      },{once:true});
-    })();
-  </script>
-  <script defer src="../../assets/site.js"></script>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="canonical" href="https://yingkong1987.github.io/StackShot/stackshot/support/">
+  <script defer src="../site.js"></script>
 </head>
 <body data-page="support"
   data-title-zh-Hans="StackShot | 支持"
@@ -58,31 +28,48 @@
   data-title-it="StackShot | Supporto"
   data-title-nl="StackShot | Ondersteuning">
   <div class="page-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="../../" data-lang-link>
-          <span class="brand-logo"><img src="../../assets/stackshot-logo.png" alt="StackShot logo"></span>
-          <span class="brand-wordmark">StackShot</span>
+    <header class="site-header">
+      <div class="content-width header-inner">
+        <a class="brand" href="../" data-lang-link>
+          <img src="../../assets/stackshot-logo.png" alt="" width="40" height="40">
+          <span>StackShot</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a class="nav-link" href="../../" data-lang-link data-copy-key="home">Home</a>
-          <a class="nav-link" href="../privacy/" data-lang-link data-copy-key="privacy">Privacy</a>
-          <a class="nav-link" href="./" data-lang-link data-copy-key="support" aria-current="page">Support</a>
+          <a href="../" data-lang-link data-copy-key="home">Home</a>
+          <a href="../support/" data-lang-link data-copy-key="support" aria-current="page">Support</a>
+          <a href="../privacy/" data-lang-link data-copy-key="privacy">Privacy</a>
         </nav>
-        <div data-language-switcher></div>
+        <label class="language-select">
+          <span class="sr-only" data-copy-key="langLabel">Language</span>
+          <select id="site-language">
+            <option value="en" lang="en">English</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+            <option value="es-ES" lang="es-ES">Español</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="pt-BR" lang="pt-BR">Português</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+            <option value="it" lang="it">Italiano</option>
+            <option value="nl" lang="nl">Nederlands</option>
+          </select>
+        </label>
       </div>
     </header>
 
-    <main class="page-inner">
+    <main id="main">
       <section class="lang-panel" data-lang-panel="zh-Hans" hidden>
         <div class="page-heading">
-          <div class="eyebrow">支持中心 · GitHub Pages</div>
           <h1>StackShot 支持</h1>
           <p>如果你在截图、滚动长截图、标注、OCR 或“识别并翻译”流程中遇到问题，可以从这里找到帮助路径和常见排查建议。</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">需要帮助？</span>
             <h2>联系支持</h2>
             <p class="contact-desc">直接给我们发邮件，这是获得 StackShot 帮助最快的方式。</p>
             <div class="button-row">
@@ -91,7 +78,7 @@
             <p class="contact-note">我们通常在 1–2 个工作日内回复。缺陷报告与功能建议也可以在 GitHub Issues 提交。</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>反馈与 Bug 报告</h3>
@@ -101,10 +88,11 @@
             <article class="support-card">
               <h3>隐私相关问题</h3>
               <p>如果你需要确认权限用途、内置 OCR 翻译流程或截图内容是否会被上传，请先查看隐私政策页。</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">查看隐私政策</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>查看隐私政策</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>二维码没有被识别？</h3><p>请尽量让二维码完整、清晰地出现在截图中。StackShot 会在本机识别并裁出二维码；识别成功后可复制内容、复制码图、保存图片，网址也可直接打开。</p></article>
             <article class="faq-card">
               <h3>为什么无法截图？</h3>
               <p>请先确认 macOS 已为 StackShot 授予屏幕录制权限。未授权时，应用无法读取屏幕内容，也无法进行滚动截图或 OCR。</p>
@@ -132,13 +120,11 @@
 
       <section class="lang-panel" data-lang-panel="zh-Hant" hidden>
         <div class="page-heading">
-          <div class="eyebrow">支援中心 · GitHub Pages</div>
           <h1>StackShot 支援</h1>
           <p>如果你在截圖、捲動長截圖、標註、OCR 或「辨識並翻譯」流程中遇到問題，可以從這裡找到協助途徑與常見排查建議。</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">需要協助？</span>
             <h2>聯繫支援</h2>
             <p class="contact-desc">直接寄信給我們，這是取得 StackShot 協助最快的方式。</p>
             <div class="button-row">
@@ -147,7 +133,7 @@
             <p class="contact-note">我們通常在 1–2 個工作天內回覆。缺陷回報與功能建議也可以在 GitHub Issues 提交。</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>回報與 Bug 回報</h3>
@@ -157,10 +143,11 @@
             <article class="support-card">
               <h3>隱私相關問題</h3>
               <p>如果你想確認權限用途、內建 OCR 翻譯流程，或截圖內容是否會被上傳，請先查看隱私政策頁。</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">查看隱私政策</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>查看隱私政策</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>無法辨識 QR Code？</h3><p>請讓 QR Code 完整、清晰地出現在截圖中。StackShot 會在本機辨識並裁出碼圖；成功後可複製內容、複製碼圖、儲存圖片，網址也能直接開啟。</p></article>
             <article class="faq-card">
               <h3>為什麼無法截圖？</h3>
               <p>請先確認 macOS 已為 StackShot 授予螢幕錄製權限。未授權時，App 無法讀取畫面內容，也無法進行捲動截圖或 OCR。</p>
@@ -186,15 +173,13 @@
         </section>
       </section>
 
-      <section class="lang-panel is-active" data-lang-panel="en">
+      <section class="lang-panel" data-lang-panel="en">
         <div class="page-heading">
-          <div class="eyebrow">Support center · GitHub Pages</div>
           <h1>StackShot Support</h1>
           <p>If you run into trouble with capture, scrolling screenshots, annotation, OCR, or the Recognize &amp; Translate flow, use this page for support routes and common troubleshooting notes.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">NEED HELP?</span>
             <h2>Contact Support</h2>
             <p class="contact-desc">Email us directly — this is the fastest way to get help with StackShot.</p>
             <div class="button-row">
@@ -203,7 +188,7 @@
             <p class="contact-note">We usually reply within 1–2 business days. Bug reports and feature requests can also be filed on GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>Bug reports and feedback</h3>
@@ -213,10 +198,11 @@
             <article class="support-card">
               <h3>Privacy and permissions</h3>
               <p>If you need to verify what permissions are used, how built-in OCR translation works, or whether captures are uploaded anywhere, start with the privacy policy page.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">Read the privacy policy</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Read the privacy policy</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR code not detected?</h3><p>Keep the full code sharp and visible in the capture. StackShot detects and crops it on-device; once recognized, you can copy the content or code image, save it, or open web links directly.</p></article>
             <article class="faq-card">
               <h3>Why can't StackShot capture the screen?</h3>
               <p>Make sure Screen Recording permission is granted in macOS settings. Without it, the app cannot read screen content for screenshots, scrolling capture, or OCR.</p>
@@ -244,13 +230,11 @@
 
       <section class="lang-panel" data-lang-panel="ja" hidden>
         <div class="page-heading">
-          <div class="eyebrow">サポートセンター · GitHub Pages</div>
           <h1>StackShot サポート</h1>
           <p>キャプチャ、スクロール長尺キャプチャ、注釈、OCR、または「認識して翻訳」の流れで問題が起きたときは、このページからサポート窓口とよくある確認項目を参照できます。</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">お困りですか？</span>
             <h2>サポートに連絡</h2>
             <p class="contact-desc">メールで直接お問い合わせください。StackShot のサポートを受ける最も早い方法です。</p>
             <div class="button-row">
@@ -259,7 +243,7 @@
             <p class="contact-note">通常 1〜2 営業日以内に返信します。バグ報告は GitHub Issues にも投稿できます。</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>不具合報告とフィードバック</h3>
@@ -269,10 +253,11 @@
             <article class="support-card">
               <h3>プライバシーと権限</h3>
               <p>どの権限を使うのか、内蔵 OCR 翻訳がどう動くのか、取得内容がどこかへ送信されるのかを確認したい場合は、まずプライバシーポリシーを参照してください。</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">プライバシーポリシーを見る</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>プライバシーポリシーを見る</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR コードを検出できない場合</h3><p>QR コード全体が鮮明に見える状態でキャプチャしてください。認識と切り出しはデバイス上で行われ、内容や画像のコピー、保存、Web リンクの表示ができます。</p></article>
             <article class="faq-card">
               <h3>なぜ画面をキャプチャできないのですか？</h3>
               <p>macOS の設定で StackShot に画面収録権限が与えられているか確認してください。未許可ではスクリーンショット、スクロールキャプチャ、OCR に必要な画面内容を取得できません。</p>
@@ -300,13 +285,11 @@
 
       <section class="lang-panel" data-lang-panel="es-ES" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Centro de soporte · GitHub Pages</div>
           <h1>Soporte de StackShot</h1>
           <p>Si tienes problemas con capturas, capturas largas con desplazamiento, anotación, OCR o el flujo de Reconocer y traducir, esta página reúne rutas de ayuda y notas habituales de solución.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">¿NECESITAS AYUDA?</span>
             <h2>Contactar con soporte</h2>
             <p class="contact-desc">Escríbenos por correo electrónico: es la forma más rápida de obtener ayuda con StackShot.</p>
             <div class="button-row">
@@ -315,7 +298,7 @@
             <p class="contact-note">Normalmente respondemos en un plazo de 1–2 días laborables. También puedes informar de errores en GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>Errores y comentarios</h3>
@@ -325,10 +308,11 @@
             <article class="support-card">
               <h3>Privacidad y permisos</h3>
               <p>Si necesitas confirmar qué permisos se usan, cómo funciona la traducción OCR integrada o si alguna captura se sube a algún sitio, empieza por la política de privacidad.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">Leer la política de privacidad</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Leer la política de privacidad</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>¿No se detecta el código QR?</h3><p>Procura que el código completo aparezca nítido en la captura. StackShot lo detecta y recorta en el dispositivo; después puedes copiar contenido o imagen, guardarlo o abrir enlaces web.</p></article>
             <article class="faq-card">
               <h3>¿Por qué StackShot no puede capturar la pantalla?</h3>
               <p>Asegúrate de haber concedido el permiso de Grabación de Pantalla en macOS. Sin él, la app no puede leer el contenido de la pantalla para capturas, desplazamiento u OCR.</p>
@@ -357,13 +341,11 @@
 
       <section class="lang-panel" data-lang-panel="de" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Support-Center · GitHub Pages</div>
           <h1>StackShot Support</h1>
           <p>Wenn du bei Screenshots, Scroll-Aufnahmen, Annotationen, OCR oder dem Ablauf „Erkennen und Übersetzen“ auf Probleme stößt, findest du hier Support-Wege und typische Hinweise zur Fehlerbehebung.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">HILFE NÖTIG?</span>
             <h2>Support kontaktieren</h2>
             <p class="contact-desc">Schreiben Sie uns direkt per E-Mail – das ist der schnellste Weg, um Hilfe zu StackShot zu erhalten.</p>
             <div class="button-row">
@@ -372,7 +354,7 @@
             <p class="contact-note">Wir antworten normalerweise innerhalb von 1–2 Werktagen. Fehlerberichte können auch auf GitHub Issues eingereicht werden.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>Fehlerberichte und Feedback</h3>
@@ -382,10 +364,11 @@
             <article class="support-card">
               <h3>Datenschutz und Berechtigungen</h3>
               <p>Wenn du prüfen möchtest, welche Berechtigungen verwendet werden, wie die integrierte OCR-Übersetzung funktioniert oder ob Inhalte irgendwo hochgeladen werden, beginne mit der Datenschutzseite.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">Datenschutzrichtlinie lesen</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Datenschutzrichtlinie lesen</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR-Code wird nicht erkannt?</h3><p>Der vollständige Code sollte scharf und sichtbar sein. StackShot erkennt und beschneidet ihn lokal; danach kannst du Inhalt oder Bild kopieren, speichern oder Weblinks öffnen.</p></article>
             <article class="faq-card">
               <h3>Warum kann StackShot den Bildschirm nicht erfassen?</h3>
               <p>Stelle sicher, dass die Bildschirmaufnahme-Berechtigung in den macOS-Einstellungen erteilt ist. Ohne sie kann die App keine Bildschirmdaten für Screenshots, Scroll-Aufnahmen oder OCR lesen.</p>
@@ -414,13 +397,11 @@
 
       <section class="lang-panel" data-lang-panel="fr" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Centre d’assistance · GitHub Pages</div>
           <h1>Assistance StackShot</h1>
           <p>Si vous rencontrez un problème avec la capture, la capture défilante, l’annotation, l’OCR ou le flux Reconnaître et traduire, cette page regroupe les voies de support et les vérifications fréquentes.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">BESOIN D'AIDE ?</span>
             <h2>Contacter l'assistance</h2>
             <p class="contact-desc">Écrivez-nous directement par e-mail : c'est le moyen le plus rapide d'obtenir de l'aide pour StackShot.</p>
             <div class="button-row">
@@ -429,7 +410,7 @@
             <p class="contact-note">Nous répondons généralement sous 1 à 2 jours ouvrés. Les rapports de bugs peuvent aussi être déposés sur GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>Signalements et retours</h3>
@@ -439,10 +420,11 @@
             <article class="support-card">
               <h3>Confidentialité et autorisations</h3>
               <p>Si vous devez vérifier les autorisations utilisées, le fonctionnement de la traduction OCR intégrée ou savoir si des captures sont envoyées quelque part, commencez par la page de politique de confidentialité.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">Lire la politique de confidentialité</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Lire la politique de confidentialité</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR code non détecté ?</h3><p>Veillez à ce que le code soit entier, net et visible. StackShot le détecte et le recadre sur l’appareil, puis permet de copier le contenu ou l’image, d’enregistrer ou d’ouvrir un lien.</p></article>
             <article class="faq-card">
               <h3>Pourquoi StackShot ne peut-il pas capturer l’écran ?</h3>
               <p>Assurez-vous que l’autorisation Enregistrement de l’écran est accordée dans les réglages macOS. Sans elle, l’app ne peut pas lire le contenu à l’écran pour les captures, le défilement ou l’OCR.</p>
@@ -471,13 +453,11 @@
 
       <section class="lang-panel" data-lang-panel="ko" hidden>
         <div class="page-heading">
-          <div class="eyebrow">지원 센터 · GitHub Pages</div>
           <h1>StackShot 지원</h1>
           <p>캡처, 스크롤 캡처, 주석, OCR 또는 “인식 및 번역” 흐름에서 문제가 생기면 이 페이지에서 지원 경로와 기본 점검 항목을 확인할 수 있습니다.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">도움이 필요하신가요?</span>
             <h2>고객 지원 문의</h2>
             <p class="contact-desc">이메일로 직접 문의해 주세요. StackShot 지원을 받는 가장 빠른 방법입니다.</p>
             <div class="button-row">
@@ -486,7 +466,7 @@
             <p class="contact-note">보통 1~2영업일 내에 답변드립니다. 버그 신고는 GitHub Issues에도 남기실 수 있습니다.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>버그 제보 및 피드백</h3>
@@ -496,10 +476,11 @@
             <article class="support-card">
               <h3>개인정보 및 권한</h3>
               <p>어떤 권한을 사용하는지, 내장 OCR 번역이 어떻게 동작하는지, 캡처가 어디로 업로드되는지 확인하려면 먼저 개인정보 처리방침 페이지를 확인하세요.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">개인정보 처리방침 읽기</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>개인정보 처리방침 읽기</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR 코드가 감지되지 않나요?</h3><p>코드 전체가 선명하게 보이도록 캡처하세요. StackShot은 기기에서 코드를 감지하고 잘라내며, 인식 후 내용이나 코드 이미지를 복사하고 저장하거나 웹 링크를 열 수 있습니다.</p></article>
             <article class="faq-card">
               <h3>왜 StackShot이 화면을 캡처하지 못하나요?</h3>
               <p>macOS 설정에서 화면 기록 권한이 허용되어 있는지 확인하세요. 권한이 없으면 앱이 스크린샷, 스크롤 캡처, OCR에 필요한 화면 내용을 읽을 수 없습니다.</p>
@@ -528,13 +509,11 @@
 
       <section class="lang-panel" data-lang-panel="pt-BR" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Central de suporte · GitHub Pages</div>
           <h1>Suporte do StackShot</h1>
           <p>Se você encontrar problemas com captura, captura com rolagem, anotação, OCR ou o fluxo Reconhecer e traduzir, esta página reúne caminhos de suporte e verificações comuns.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">PRECISA DE AJUDA?</span>
             <h2>Falar com o suporte</h2>
             <p class="contact-desc">Envie-nos um e-mail diretamente — é a forma mais rápida de obter ajuda com o StackShot.</p>
             <div class="button-row">
@@ -543,7 +522,7 @@
             <p class="contact-note">Normalmente respondemos em 1–2 dias úteis. Relatórios de erros também podem ser enviados no GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>Relatos de bugs e feedback</h3>
@@ -553,10 +532,11 @@
             <article class="support-card">
               <h3>Privacidade e permissões</h3>
               <p>Se você precisa confirmar quais permissões são usadas, como funciona a tradução OCR integrada ou se as capturas são enviadas para algum lugar, comece pela página de privacidade.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">Ler a política de privacidade</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Ler a política de privacidade</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>O QR Code não foi detectado?</h3><p>Mantenha o código inteiro, nítido e visível. O StackShot detecta e recorta no dispositivo; depois você pode copiar conteúdo ou imagem, salvar ou abrir links.</p></article>
             <article class="faq-card">
               <h3>Por que o StackShot não consegue capturar a tela?</h3>
               <p>Verifique se a permissão de Gravação de Tela está concedida nos ajustes do macOS. Sem ela, o app não consegue ler o conteúdo da tela para capturas, rolagem ou OCR.</p>
@@ -585,13 +565,11 @@
 
       <section class="lang-panel" data-lang-panel="ru" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Центр поддержки · GitHub Pages</div>
           <h1>Поддержка StackShot</h1>
           <p>Если у вас возникли проблемы с захватом, длинными скриншотами с прокруткой, аннотациями, OCR или режимом «Распознать и перевести», эта страница подскажет, куда обратиться и что проверить в первую очередь.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">НУЖНА ПОМОЩЬ?</span>
             <h2>Связаться со службой поддержки</h2>
             <p class="contact-desc">Напишите нам напрямую по электронной почте — это самый быстрый способ получить помощь по StackShot.</p>
             <div class="button-row">
@@ -600,7 +578,7 @@
             <p class="contact-note">Обычно мы отвечаем в течение 1–2 рабочих дней. Отчёты об ошибках также можно оставить на GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>Сообщения об ошибках и обратная связь</h3>
@@ -610,10 +588,11 @@
             <article class="support-card">
               <h3>Конфиденциальность и разрешения</h3>
               <p>Если нужно проверить, какие разрешения используются, как работает встроенный OCR-перевод и отправляются ли куда-либо снимки, начните со страницы политики конфиденциальности.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">Прочитать политику конфиденциальности</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Прочитать политику конфиденциальности</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR-код не распознаётся?</h3><p>Код должен быть полностью виден и оставаться чётким. StackShot распознаёт и обрезает его на устройстве, затем позволяет скопировать, сохранить или открыть ссылку.</p></article>
             <article class="faq-card">
               <h3>Почему StackShot не может захватить экран?</h3>
               <p>Убедитесь, что в настройках macOS выдали разрешение на запись экрана. Без него приложение не сможет читать содержимое экрана для снимков, захвата с прокруткой и OCR.</p>
@@ -640,13 +619,11 @@
       </section>
       <section class="lang-panel" data-lang-panel="ar" hidden>
         <div class="page-heading">
-          <div class="eyebrow">مركز الدعم · GitHub Pages</div>
           <h1>دعم StackShot</h1>
           <p>إذا واجهتك مشكلة في الالتقاط، أو اللقطات الطويلة بالتمرير، أو الشرح، أو OCR، أو ميزة «التعرّف والترجمة»، فستجد هنا مسارات المساعدة وأهم خطوات التحقق.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">هل تحتاج مساعدة؟</span>
             <h2>الاتصال بالدعم</h2>
             <p class="contact-desc">راسلنا عبر البريد الإلكتروني مباشرةً — هذه أسرع طريقة للحصول على مساعدة بشأن StackShot.</p>
             <div class="button-row">
@@ -655,7 +632,7 @@
             <p class="contact-note">نرد عادةً في غضون 1–2 يوم عمل. يمكن أيضاً تقديم تقارير الأخطاء عبر GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card">
               <h3>التعليقات وتقارير الأخطاء</h3>
@@ -665,10 +642,11 @@
             <article class="support-card">
               <h3>الخصوصية والأذونات</h3>
               <p>إذا كنت تحتاج إلى التأكد من الأذونات المستخدمة، أو كيفية عمل ترجمة OCR المدمجة، أو ما إذا كانت اللقطات تُرسل إلى أي مكان، فابدأ من صفحة سياسة الخصوصية.</p>
-              <div class="button-row"><a class="ghost-link" href="../privacy/">قراءة سياسة الخصوصية</a></div>
+              <div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>قراءة سياسة الخصوصية</a></div>
             </article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>لم يتم اكتشاف رمز QR؟</h3><p>اجعل الرمز كاملًا وواضحًا في اللقطة. يكتشفه StackShot ويقصه على الجهاز، ثم يمكنك نسخ المحتوى أو الصورة أو حفظها أو فتح الرابط.</p></article>
             <article class="faq-card">
               <h3>لماذا لا يستطيع StackShot التقاط الشاشة؟</h3>
               <p>تأكد أولًا من منح إذن تسجيل الشاشة في إعدادات macOS. بدون هذا الإذن، لن يتمكن التطبيق من قراءة محتوى الشاشة للقطات العادية أو بالتمرير أو لعمليات OCR.</p>
@@ -698,13 +676,11 @@
       <!-- Hindi Support -->
       <section class="lang-panel" data-lang-panel="hi" hidden>
         <div class="page-heading">
-          <div class="eyebrow">सहायता केंद्र · GitHub Pages</div>
           <h1>StackShot सहायता</h1>
           <p>यदि कैप्चर, स्क्रॉलिंग स्क्रीनशॉट, एनोटेशन, OCR या अनुवाद में समस्या हो तो इस पृष्ठ का उपयोग करें।</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">मदद चाहिए?</span>
             <h2>सहायता से संपर्क करें</h2>
             <p class="contact-desc">हमें सीधे ईमेल करें — StackShot के लिए सहायता पाने का यह सबसे तेज़ तरीका है।</p>
             <div class="button-row">
@@ -713,12 +689,13 @@
             <p class="contact-note">हम आमतौर पर 1–2 कार्यदिवसों में उत्तर देते हैं। बग रिपोर्ट और सुझाव GitHub Issues पर भी दर्ज किए जा सकते हैं।</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card"><h3>बग रिपोर्ट और फीडबैक</h3><p>डिफ़ॉल्ट सहायता चैनल GitHub Issues है।</p><div class="button-row"><a class="primary-link" href="https://github.com/yingkong1987/StackShot/issues">GitHub Issues खोलें</a></div></article>
-            <article class="support-card"><h3>गोपनीयता और अनुमतियां</h3><p>यह जांचने के लिए कि कौन सी अनुमतियां उपयोग की जाती हैं, गोपनीयता नीति पृष्ठ देखें।</p><div class="button-row"><a class="ghost-link" href="../privacy/">गोपनीयता नीति पढ़ें</a></div></article>
+            <article class="support-card"><h3>गोपनीयता और अनुमतियां</h3><p>यह जांचने के लिए कि कौन सी अनुमतियां उपयोग की जाती हैं, गोपनीयता नीति पृष्ठ देखें।</p><div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>गोपनीयता नीति पढ़ें</a></div></article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR कोड नहीं मिला?</h3><p>पूरा कोड साफ़ और दिखाई देने योग्य रखें। StackShot इसे डिवाइस पर पहचानकर काटता है; फिर सामग्री या इमेज कॉपी, सेव या लिंक खोल सकते हैं।</p></article>
             <article class="faq-card"><h3>StackShot स्क्रीन कैप्चर क्यों नहीं कर सकता?</h3><p>macOS सेटिंग में Screen Recording अनुमति दी गई है या नहीं जांचें।</p></article>
             <article class="faq-card"><h3>पहचानें और अनुवाद कैसे काम करता है?</h3><p>टेक्स्ट स्थानीय रूप से पहचाना जाता है फिर Apple के Translation फ्रेमवर्क से अनुवाद।</p></article>
             <article class="faq-card"><h3>स्क्रॉल कैप्चर विफल हो तो?</h3><p>सुनिश्चित करें कि लक्ष्य विंडो लगातार स्क्रॉल कर सकती है।</p></article>
@@ -730,13 +707,11 @@
       <!-- Indonesian Support -->
       <section class="lang-panel" data-lang-panel="id" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Pusat Dukungan · GitHub Pages</div>
           <h1>Dukungan StackShot</h1>
           <p>Jika Anda mengalami masalah dengan tangkapan, gulir, anotasi, OCR, atau terjemahan, gunakan halaman ini.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">BUTUH BANTUAN?</span>
             <h2>Hubungi Dukungan</h2>
             <p class="contact-desc">Kirim email langsung kepada kami — ini adalah cara tercepat untuk mendapatkan bantuan StackShot.</p>
             <div class="button-row">
@@ -745,12 +720,13 @@
             <p class="contact-note">Kami biasanya membalas dalam 1–2 hari kerja. Laporan bug juga dapat dikirim melalui GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card"><h3>Laporan bug dan umpan balik</h3><p>Saluran dukungan default adalah GitHub Issues.</p><div class="button-row"><a class="primary-link" href="https://github.com/yingkong1987/StackShot/issues">Buka GitHub Issues</a></div></article>
-            <article class="support-card"><h3>Privasi dan izin</h3><p>Untuk memverifikasi izin yang digunakan, mulai dengan halaman kebijakan privasi.</p><div class="button-row"><a class="ghost-link" href="../privacy/">Baca kebijakan privasi</a></div></article>
+            <article class="support-card"><h3>Privasi dan izin</h3><p>Untuk memverifikasi izin yang digunakan, mulai dengan halaman kebijakan privasi.</p><div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Baca kebijakan privasi</a></div></article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>Kode QR tidak terdeteksi?</h3><p>Pastikan seluruh kode tajam dan terlihat. StackShot mendeteksi dan memotongnya di perangkat; setelah itu Anda dapat menyalin, menyimpan, atau membuka tautan.</p></article>
             <article class="faq-card"><h3>Mengapa StackShot tidak bisa menangkap layar?</h3><p>Pastikan izin Perekaman Layar diberikan di pengaturan macOS.</p></article>
             <article class="faq-card"><h3>Bagaimana Kenali &amp; Terjemahkan bekerja?</h3><p>Teks dikenali secara lokal lalu diterjemahkan menggunakan framework Translation Apple.</p></article>
             <article class="faq-card"><h3>Apa yang harus dicoba jika tangkapan gulir gagal?</h3><p>Konfirmasikan bahwa jendela target dapat menggulir secara terus-menerus.</p></article>
@@ -762,13 +738,11 @@
       <!-- Italian Support -->
       <section class="lang-panel" data-lang-panel="it" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Centro di supporto · GitHub Pages</div>
           <h1>Supporto StackShot</h1>
           <p>Se riscontri problemi con la cattura, screenshot scorrevoli, annotazione, OCR o la funzione Riconosci e Traduci, usa questa pagina.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">HAI BISOGNO DI AIUTO?</span>
             <h2>Contatta l'assistenza</h2>
             <p class="contact-desc">Scrivici direttamente via email: è il modo più rapido per ricevere assistenza per StackShot.</p>
             <div class="button-row">
@@ -777,12 +751,13 @@
             <p class="contact-note">Di norma rispondiamo entro 1–2 giorni lavorativi. Le segnalazioni di bug possono essere inviate anche su GitHub Issues.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card"><h3>Segnalazioni bug e feedback</h3><p>Il canale di supporto predefinito è GitHub Issues.</p><div class="button-row"><a class="primary-link" href="https://github.com/yingkong1987/StackShot/issues">Apri GitHub Issues</a></div></article>
-            <article class="support-card"><h3>Privacy e autorizzazioni</h3><p>Per verificare le autorizzazioni utilizzate, consulta la pagina dell'informativa sulla privacy.</p><div class="button-row"><a class="ghost-link" href="../privacy/">Leggi l'informativa</a></div></article>
+            <article class="support-card"><h3>Privacy e autorizzazioni</h3><p>Per verificare le autorizzazioni utilizzate, consulta la pagina dell'informativa sulla privacy.</p><div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Leggi l'informativa</a></div></article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR Code non rilevato?</h3><p>Assicurati che il codice sia intero, nitido e visibile. StackShot lo rileva e ritaglia sul dispositivo; poi puoi copiare, salvare o aprire il link.</p></article>
             <article class="faq-card"><h3>Perché StackShot non riesce a catturare lo schermo?</h3><p>Assicurati che l'autorizzazione di Registrazione Schermo sia concessa nelle impostazioni macOS.</p></article>
             <article class="faq-card"><h3>Come funziona Riconosci e Traduci?</h3><p>Il testo viene riconosciuto localmente e poi tradotto con il framework Translation di Apple.</p></article>
             <article class="faq-card"><h3>Cosa fare se la cattura scorrevole non funziona?</h3><p>Verifica che la finestra di destinazione possa scorrere continuamente.</p></article>
@@ -794,13 +769,11 @@
       <!-- Dutch Support -->
       <section class="lang-panel" data-lang-panel="nl" hidden>
         <div class="page-heading">
-          <div class="eyebrow">Ondersteuningscentrum · GitHub Pages</div>
           <h1>StackShot Ondersteuning</h1>
           <p>Als u problemen ondervindt met opname, schuivende screenshots, annotatie, OCR of de Herken &amp; Vertaal-functie, gebruik dan deze pagina.</p>
         </div>
-                <section class="contact-hero">
+        <section class="contact-hero">
           <div class="contact-hero-inner">
-            <span class="contact-eyebrow">HULP NODIG?</span>
             <h2>Contact opnemen met ondersteuning</h2>
             <p class="contact-desc">Mail ons rechtstreeks — dit is de snelste manier om hulp te krijgen met StackShot.</p>
             <div class="button-row">
@@ -809,12 +782,13 @@
             <p class="contact-note">We reageren meestal binnen 1–2 werkdagen. Foutmeldingen kunnen ook op GitHub Issues worden ingediend.</p>
           </div>
         </section>
-<section class="page-layout">
+        <section class="page-layout">
           <div class="support-grid">
             <article class="support-card"><h3>Bugrapporten en feedback</h3><p>Het standaard ondersteuningskanaal is GitHub Issues.</p><div class="button-row"><a class="primary-link" href="https://github.com/yingkong1987/StackShot/issues">GitHub Issues openen</a></div></article>
-            <article class="support-card"><h3>Privacy en machtigingen</h3><p>Om te verifiëren welke machtigingen worden gebruikt, begin met de privacybeleidspagina.</p><div class="button-row"><a class="ghost-link" href="../privacy/">Privacybeleid lezen</a></div></article>
+            <article class="support-card"><h3>Privacy en machtigingen</h3><p>Om te verifiëren welke machtigingen worden gebruikt, begin met de privacybeleidspagina.</p><div class="button-row"><a class="ghost-link" href="../privacy/" data-lang-link>Privacybeleid lezen</a></div></article>
           </div>
           <div class="faq-grid">
+            <article class="faq-card"><h3>QR-code niet gedetecteerd?</h3><p>Zorg dat de volledige code scherp en zichtbaar is. StackShot herkent en snijdt hem lokaal uit; daarna kun je inhoud of beeld kopiëren, opslaan of een link openen.</p></article>
             <article class="faq-card"><h3>Waarom kan StackShot het scherm niet vastleggen?</h3><p>Zorg ervoor dat de machtiging Schermopname is verleend in de macOS-instellingen.</p></article>
             <article class="faq-card"><h3>Hoe werkt Herkennen en Vertalen?</h3><p>Tekst wordt lokaal herkend en daarna vertaald via Apple's Translation-framework.</p></article>
             <article class="faq-card"><h3>Wat te doen als schuivende opname mislukt?</h3><p>Bevestig dat het doelvenster continu kan scrollen.</p></article>
@@ -825,13 +799,20 @@
 
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <p class="footer-note" data-copy-key="footer">StackShot is a local-first macOS screenshot tool. This site is hosted on GitHub Pages.</p>
+    <footer class="site-footer">
+      <div class="content-width footer-inner">
+        <div class="footer-intro">
+          <a class="brand" href="../" data-lang-link>
+            <img src="../../assets/stackshot-logo.png" alt="" width="32" height="32">
+            <span>StackShot</span>
+          </a>
+          <p data-copy-key="footer">StackShot is a local-first macOS screenshot tool for capture, annotation, and OCR workflows.</p>
+        </div>
         <nav class="footer-links" aria-label="Footer">
-          <a href="../../" data-lang-link data-copy-key="home">Home</a>
+          <a href="../" data-lang-link data-copy-key="home">Home</a>
           <a href="../privacy/" data-lang-link data-copy-key="privacy">Privacy</a>
-          <a href="https://apps.apple.com/cn/app/id6762500028?mt=12" rel="noopener">StackShot on the Mac App Store</a>
+          <a href="https://apps.apple.com/cn/app/id6762500028?mt=12" rel="noopener">Mac App Store</a>
+          <a href="mailto:support@stackpaste.cn?subject=StackShot%20Support">support@stackpaste.cn</a>
         </nav>
       </div>
     </footer>
