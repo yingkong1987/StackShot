@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="拼词大冒险 (SpellAdventure) — a spelling adventure for children on iPhone and iPad. Drag letter tiles to build words, play offline, with no ads, no account and no tracking.">
+  <meta name="theme-color" content="#090a11">
+  <meta name="author" content="Qin Yao">
+  <title>拼词大冒险 · SpellAdventure</title>
+  <link rel="icon" href="../assets/spelladventure-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .lang-toggle { display: inline-flex; gap: 6px; }
+    .lang-toggle button {
+      padding: 6px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(213,219,255,0.2);
+      background: rgba(21,23,34,0.76); color: rgba(224,226,240,0.68);
+      font-size: 0.78rem; font-weight: 600; font-family: inherit;
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      border-color: rgba(117,231,255,0.45);
+      background: rgba(117,231,255,0.13); color: #75e7ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../">
+          <span class="brand-logo"><img src="../assets/spelladventure-icon.png" alt="拼词大冒险 icon"></span>
+          <span class="brand-wordmark">拼词大冒险</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./" aria-current="page">Home</a>
+          <a class="nav-link" href="./privacy/">Privacy</a>
+          <a class="nav-link" href="./support/">Support</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh-Hans" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-inner">
+
+      <section class="lang-panel is-active" data-lang-panel="en">
+        <div class="page-heading">
+          <div class="eyebrow">iOS · Spelling adventure</div>
+          <h1>SpellAdventure (拼词大冒险)</h1>
+          <p>A spelling adventure for children on iPhone and iPad. Put the scattered letter tiles back in order to build the word, hear it read aloud, and move on through the adventure. Everything is bundled with the app, so it works fully offline — with no ads and no account.</p>
+        </div>
+
+        <section class="page-layout">
+          <div class="support-grid">
+            <article class="support-card">
+              <h3>Build words from letter tiles</h3>
+              <p>Each level gives a word and a set of shuffled letter tiles. Drag or tap the tiles back into order, and the completed word is read aloud so the child hears what was just spelled.</p>
+            </article>
+            <article class="support-card">
+              <h3>Fully offline</h3>
+              <p>Word lists, narration and artwork are bundled with the app. It does not make network requests and has no server backend.</p>
+            </article>
+            <article class="support-card">
+              <h3>No ads, no account</h3>
+              <p>No advertising, analytics or tracking SDKs. No sign-up, sign-in, email address or phone number is required to play.</p>
+            </article>
+            <article class="support-card">
+              <h3>Progress stays on the device</h3>
+              <p>Levels completed, words spelled and app preferences are stored only in the app's local sandbox, and are removed when the app is deleted.</p>
+            </article>
+          </div>
+
+          <section class="contact-hero">
+            <div class="contact-hero-inner">
+              <span class="contact-eyebrow">QUESTIONS OR FEEDBACK?</span>
+              <h2>We're here to help</h2>
+              <p class="contact-desc">Read the privacy policy, browse the support answers, or email us directly.</p>
+              <div class="button-row">
+                <a class="primary-link" href="./support/">Support</a>
+                <a class="ghost-link" href="./privacy/">Privacy Policy</a>
+              </div>
+              <p class="contact-note">Email <a href="mailto:support@stackpaste.cn?subject=SpellAdventure%20Support">support@stackpaste.cn</a> — we usually reply within 1–2 business days.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="lang-panel" data-lang-panel="zh-Hans" hidden>
+        <div class="page-heading">
+          <div class="eyebrow">iOS · 拼词冒险</div>
+          <h1>拼词大冒险</h1>
+          <p>一款陪孩子把字母拼成单词的冒险游戏，支持 iPhone 与 iPad。把散落的字母砖排回正确顺序拼出单词，听它被读出来，再走向下一关。词库、语音与美术全部随包提供，完全离线；没有广告，也不需要账号。</p>
+        </div>
+
+        <section class="page-layout">
+          <div class="support-grid">
+            <article class="support-card">
+              <h3>用字母砖拼单词</h3>
+              <p>每一关给出一个单词和一组打乱的字母砖。把字母砖拖回或点回正确顺序，拼对后单词会被读出来，孩子立刻听到自己刚拼出的词。</p>
+            </article>
+            <article class="support-card">
+              <h3>完全离线</h3>
+              <p>词库、旁白与美术全部随包提供。应用不发起网络请求，也没有服务端。</p>
+            </article>
+            <article class="support-card">
+              <h3>无广告 · 无账号</h3>
+              <p>不含广告、分析与追踪 SDK；不需要注册、登录，也不要求邮箱或电话。</p>
+            </article>
+            <article class="support-card">
+              <h3>进度只留在本机</h3>
+              <p>已完成的关卡、拼过的单词与偏好设置只保存在应用自己的沙盒内，删除应用即一并清除。</p>
+            </article>
+          </div>
+
+          <section class="contact-hero">
+            <div class="contact-hero-inner">
+              <span class="contact-eyebrow">有疑问或建议？</span>
+              <h2>我们乐意帮忙</h2>
+              <p class="contact-desc">可以阅读隐私政策、查看支持页的常见问题，或直接给我们发邮件。</p>
+              <div class="button-row">
+                <a class="primary-link" href="./support/">支持</a>
+                <a class="ghost-link" href="./privacy/">隐私政策</a>
+              </div>
+              <p class="contact-note">发邮件到 <a href="mailto:support@stackpaste.cn?subject=SpellAdventure%20Support">support@stackpaste.cn</a>，我们通常在 1–2 个工作日内回复。</p>
+            </div>
+          </section>
+        </section>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-note">拼词大冒险 (SpellAdventure) is an offline spelling game for children. No account, no ads, no tracking, and no data leaves the device.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="./privacy/">Privacy Policy</a>
+          <a href="./support/">Support</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-lang-btn]');
+      var panels = document.querySelectorAll('[data-lang-panel]');
+      function apply(lang) {
+        panels.forEach(function (p) {
+          var on = p.getAttribute('data-lang-panel') === lang;
+          p.classList.toggle('is-active', on);
+          p.hidden = !on;
+        });
+        btns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
+        });
+        try { localStorage.setItem('spelladventure-site-language', lang); } catch (e) {}
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-lang-btn')); });
+      });
+      try {
+        var saved = localStorage.getItem('spelladventure-site-language');
+        if (saved === 'zh-Hans') apply('zh-Hans');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
